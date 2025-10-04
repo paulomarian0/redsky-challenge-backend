@@ -1,0 +1,42 @@
+# Teste de GET para listar todos os usuários
+GET http://localhost:3000/users HTTP/1.1
+Accept: application/json
+
+###
+
+# Teste de POST para criar um novo usuário
+POST http://localhost:3000/users HTTP/1.1
+Content-Type: application/json
+Accept: application/json
+
+{
+  "first_name": "Maria",
+  "last_name": "Silva",
+  "email": "maria.silva@example.com",
+  "avatar_url": "https://i.pravatar.cc/150?img=32"
+}
+
+###
+
+# Teste de GET por ID para obter um usuário específico
+GET http://localhost:3000/users/cmgctroxb0002v274xg5gtoh0 HTTP/1.1
+Accept: application/json
+
+###
+
+# Teste de PUT para atualizar um usuário
+PUT http://localhost:3000/users/cmgctroxb0002v274xg5gtoh0 HTTP/1.1
+Content-Type: application/json
+Accept: application/json
+
+{
+  "first_name": "Maria",
+  "last_name": "Fernanda",
+  "email": "maria.fernanda@example.com",
+  "avatar_url": "https://i.pravatar.cc/150?img=33"
+  }
+###
+
+# Teste de DELETE para excluir um usuário
+DELETE http://localhost:3000/users/cmgctt83v0003v274qc04rj77 HTTP/1.1
+Accept: application/json
