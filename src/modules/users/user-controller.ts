@@ -1,14 +1,15 @@
 import { Request, Response } from "express";
 import { UserService } from "./user-service";
 
-const userService = new UserService();
-
 export class UserController {
+  constructor(private userService: UserService) {}
+
   async getUsers(_: Request, res: Response) {
     try {
-      const users = await userService.getUsers();
+      const users = await this.userService.getUsers();
       res.json(users);
     } catch (error) {
+      console.error(error);
       res.status(500).json({ error: "Error fetching users" });
     }
   }
@@ -16,7 +17,7 @@ export class UserController {
   async getUserById(req: Request, res: Response) {
     const { id } = req.params;
     try {
-      const user = await userService.getUserById(id);
+      const user = await this.userService.getUserById(id);
       if (!user) {
         return res.status(404).json({ message: "User not found" });
       }
@@ -29,7 +30,7 @@ export class UserController {
   async createUser(req: Request, res: Response) {
     const { first_name, last_name, email, avatar_url } = req.body;
     try {
-      const user = await userService.createUser({
+      const user = await this.userService.createUser({
         first_name,
         last_name,
         email,
@@ -45,7 +46,7 @@ export class UserController {
     const { id } = req.params;
     const { first_name, last_name, email, avatar_url } = req.body;
     try {
-      const user = await userService.updateUser({
+      const user = await this.userService.updateUser({
         id,
         first_name,
         last_name,
@@ -64,7 +65,7 @@ export class UserController {
   async deleteUser(req: Request, res: Response) {
     const { id } = req.params;
     try {
-      const user = await userService.deleteUser(id);
+      const user = await this.userService.deleteUser(id);
       if (!user) {
         return res.status(404).json({ message: "User not found" });
       }

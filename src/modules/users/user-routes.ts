@@ -1,13 +1,17 @@
 import { Router } from "express";
 import { UserController } from "./user-controller";
+import { UserService } from "./user-service";
+import { prisma } from "../../database/prisma-adapter";
 
-const userController = new UserController();
+const userService = new UserService(prisma);
+const userController = new UserController(userService);
+
 const userRoutes = Router();
 
-userRoutes.get("/", userController.getUsers);
-userRoutes.get("/:id", userController.getUserById);
-userRoutes.post("/", userController.createUser);
-userRoutes.put("/:id", userController.updateUser);
-userRoutes.delete("/:id", userController.deleteUser);
+userRoutes.get("/", (req, res) => userController.getUsers(req, res));
+userRoutes.get("/:id", (req, res) => userController.getUserById(req, res));
+userRoutes.post("/", (req, res) => userController.createUser(req, res));
+userRoutes.put("/:id", (req, res) => userController.updateUser(req, res));
+userRoutes.delete("/:id", (req, res) => userController.deleteUser(req, res));
 
 export { userRoutes };
